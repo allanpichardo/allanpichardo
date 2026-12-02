@@ -172,11 +172,16 @@ class AriaNavWalker extends \Walker_Nav_Menu {
 		 */
 		$title = apply_filters( 'nav_menu_item_title', $title, $menu_item, $args, $depth );
 
-		$item_output  = $args->before;
+		$before      = is_object( $args ) ? ( $args->before ?? '' ) : ( $args['before'] ?? '' );
+		$link_before = is_object( $args ) ? ( $args->link_before ?? '' ) : ( $args['link_before'] ?? '' );
+		$link_after  = is_object( $args ) ? ( $args->link_after ?? '' ) : ( $args['link_after'] ?? '' );
+		$after       = is_object( $args ) ? ( $args->after ?? '' ) : ( $args['after'] ?? '' );
+
+		$item_output  = $before;
 		$item_output .= '<a' . $attributes . '>';
-		$item_output .= $args->link_before . $title . $args->link_after;
+		$item_output .= $link_before . $title . $link_after;
 		$item_output .= '</a>';
-		$item_output .= $args->after;
+		$item_output .= $after;
 
 		/**
 		 * Filters a menu item's starting output.
