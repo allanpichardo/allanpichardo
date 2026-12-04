@@ -37,6 +37,7 @@ docker compose --profile tools up --exit-code-from wpcli
 - Theme path inside the container: `/var/www/html/wp-content/themes/allanpichardo`
 - If you rename the folder, update `WP_THEME_SLUG` in `.env` to match.
 - Redis is enabled via `WP_REDIS_*` constants in `wp-config.php` (set by the container).
+- PHP runtime and WordPress memory limits are configured via `docker/php.ini` (mounted into both `wordpress` and `wpcli`) and `PHP_MEMORY_LIMIT`, `WP_MEMORY_LIMIT`, and `WP_MAX_MEMORY_LIMIT` in `.env` (all default to `512M`). On an existing deployment, recreating containers with `docker compose up -d` applies updated limits without modifying the `wordpress_data` volume.
 - Update versions, ports, and credentials in `.env` as needed.
 
 ### Upgrading an existing deployment (e.g., homelab)
